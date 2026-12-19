@@ -1,0 +1,38 @@
+import java.util.Scanner;
+
+public class LeapYear {
+
+    /** Проверка года. Бросает исключение при некорректном значении. */
+    public static boolean isLeap(int year) {
+        if (year < 1) {
+            throw new IllegalArgumentException(
+                    "Год должен быть положительным числом, получено: " + year);
+        }
+        return (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Введите год: ");
+
+        try {
+            String input = sc.nextLine().trim();
+
+            // 1. Проверка, что введено целое число
+            int year;
+            try {
+                year = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        "Это не целое число: \"" + input + "\"", e);
+            }
+
+            // 2. Проверка самого года 
+            boolean leap = isLeap(year);
+            System.out.println(year + (leap ? " — високосный" : " — не високосный"));
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Ошибка ввода: " + e.getMessage());
+        }
+    }
+}
